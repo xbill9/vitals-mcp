@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitals MCP</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --mut: #6e6e73; --bg: #fafafa; --card: #fff; --line: #e3e3e6; --ok: #1a7f37; --warn: #b35900; --acc: #c0264b; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f2f2f2; --mut: #9a9aa0; --bg: #141416; --card: #1e1e21; --line: #333338; --ok: #4ac26b; --warn: #f0a33a; --acc: #ff5c7f; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--mut); margin: 0 0 20px; }
+  .bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mut); flex: none; }
+  .on .dot { background: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 20%, transparent); }
+  #state { font-weight: 600; } #hint { color: var(--warn); } #hint.ok { color: var(--ok); }
+  .sp { flex: 1; }
+  button { font: inherit; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+  button.primary { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 600; }
+  button[hidden] { display: none; }
+  .ask { margin-top: 12px; padding: 14px 16px; border-radius: 10px; border: 2px solid var(--acc); background: var(--card); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-top: 16px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tile .k { color: var(--mut); font-size: 13px; }
+  .tile .v { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile .u { font-size: 13px; color: var(--mut); font-weight: 400; }
+  .tile .m { font-size: 12px; color: var(--mut); }
+  .stale .v { opacity: .45; }
+  details { margin-top: 22px; color: var(--mut); }
+  details p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vitals MCP</h1>
+  <p class="sub">Live readings from your webcam through the Presage SmartSpectra SDK, for the agent you are working with. Everyday wellness readings, not medical measurements.</p>
+
+  <div class="bar" id="bar">
+    <span class="dot"></span><span id="state">Camera off</span><span id="hint"></span><span class="sp"></span>
+    <span id="left" class="m"></span>
+    <button id="allow" class="primary" hidden>Allow camera</button>
+    <button id="stop" hidden>Stop camera</button>
+    <button id="forget">Forget readings</button>
+  </div>
+  <div class="ask" id="ask" hidden>Your agent asked to turn on the camera for <b id="askmin"></b> minutes. Press <b>Allow camera</b> to agree, or ignore this.</div>
+
+  <div class="grid" id="grid"></div>
+
+  <details>
+    <summary>What happens to your data</summary>
+    <p>The camera is on only between Allow and Stop, and turns itself off after the time shown. Frames go from the camera to the SmartSpectra SDK in this machine's Node process and are never saved.</p>
+    <p>Numbers (pulse, breathing rate, HRV, blinks, talking, three expression scores) are kept in memory for up to one hour, and deleted by Forget readings or when the server exits. Your agent reads them through MCP tools; whatever it quotes becomes part of its conversation with its model provider.</p>
+    <p>The SDK opens an authenticated session with Presage's servers using your API key. SDK telemetry is switched off.</p>
+  </details>
+</main>
+<script>
+const TOKEN = '__TOKEN__';
+const TILES = [
+  ['pulse_bpm', 'Pulse', 'bpm', 0], ['breathing_bpm', 'Breathing', '/min', 0], ['hrv_rmssd_ms', 'HRV (RMSSD)', 'ms', 0],
+  ['hrv_sdnn_ms', 'HRV (SDNN)', 'ms', 0], ['blinks', 'Blinks', 'last 60 s', 0], ['smile', 'Smile', '/100', 0],
+];
+const $ = (id) => document.getElementById(id);
+$('grid').innerHTML = TILES.map(([k, n, u]) => `<div class="tile" id="t-${k}"><div class="k">${n}</div><div class="v">–<span class="u"> ${u}</span></div><div class="m"></div></div>`).join('');
+const post = (p) => fetch(p, { method: 'POST', headers: { 'x-vitals-token': TOKEN } }).then(refresh);
+$('allow').onclick = () => post('/allow');
+$('stop').onclick = () => post('/stop');
+$('forget').onclick = () => post('/forget');
+
+async function refresh() {
+  let d; try { d = await (await fetch('/now')).json(); } catch { $('state').textContent = 'Server not running'; return; }
+  $('bar').classList.toggle('on', d.running);
+  $('state').textContent = d.running ? (d.source === 'camera' ? 'Camera on' : `Measuring (${d.source})`) : 'Camera off';
+  const r = d.readiness;
+  $('hint').textContent = d.running && r ? (r.ok ? '✓ in position' : r.hint) : '';
+  $('hint').className = r && r.ok ? 'ok' : '';
+  $('allow').hidden = d.running; $('stop').hidden = !d.running;
+  $('ask').hidden = d.running || d.pending_minutes == null; $('askmin').textContent = d.pending_minutes ?? '';
+  $('left').textContent = d.auto_stop_at ? `auto-stop in ${Math.max(0, Math.round((new Date(d.auto_stop_at) - Date.now()) / 60000))} min` : '';
+  for (const [k, , u, dp] of TILES) {
+    const el = $(`t-${k}`), s = d.latest[k];
+    const v = k === 'blinks' ? d.blinks_last_60s : s ? s.value.toFixed(dp) : '–';
+    el.querySelector('.v').innerHTML = `${v}<span class="u"> ${u}</span>`;
+    el.querySelector('.m').textContent = s ? `${s.age_s}s ago${s.confidence != null ? ` · confidence ${s.confidence}` : ''}` : '';
+    el.classList.toggle('stale', !!s && s.age_s > 15);
+  }
+}
+refresh(); setInterval(refresh, 1000);
+</script>
+</body>
+</html>

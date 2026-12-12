@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "vitals": { "command": "node", "args": ["src/server.js"] }
+  }
+}

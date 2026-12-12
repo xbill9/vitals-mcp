@@ -1,0 +1,24 @@
+{
+  "name": "vitals-mcp",
+  "version": "0.1.0",
+  "description": "Live pulse, breathing, HRV and expressions from your webcam as MCP tools, via the Presage SmartSpectra SDK.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "fake": "VITALS_SOURCE=fake node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@smartspectra/node-sdk": "^3.5.0",
+    "zod": "^4.6.7"
+  },
+  "bin": {
+    "vitals-mcp": "src/server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}
