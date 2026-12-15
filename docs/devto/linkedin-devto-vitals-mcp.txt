@@ -1,0 +1,16 @@
+Vitals MCP: Your Coding Agent Can Check Your Pulse, With Your Consent
+
+A Presage SmartSpectra SDK challenge entry. An MCP server reads pulse, breathing, HRV, blinks and expressions from the webcam, asks the person before the camera turns on, and computes every count and average itself so the agent quotes numbers instead of guessing them.
+
+What is in it:
+
+- 🟢 Pulse, breathing, HRV, blinks, talking and three expressions reach the agent through seven MCP tools
+- 🟢 The camera turned on only after Allow was pressed on the local panel, and turned off on vitals_stop
+- 🟢 In 10-second polls, pulse first showed 30 seconds after Allow, breathing at 40 seconds and HRV at 81 seconds
+- 🟢 The server answered "pulse ≥ 70" with an exact count of 92 from 119 samples, and echoed the filter it applied
+
+dev.to: https://dev.to/xbill/vitals-mcp-your-coding-agent-can-check-your-pulse-with-your-consent-9nn
+Medium: https://xbill999.medium.com/vitals-mcp-your-coding-agent-can-check-your-pulse-with-your-consent-d8394e242dc3
+Substack: https://xbill9.substack.com/p/vitals-mcp-your-coding-agent-can
+The challenge: https://dev.to/challenges/presage-2026-12-09
+GitHub: https://github.com/xbill9/vitals-mcp
