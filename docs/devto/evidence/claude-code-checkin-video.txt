@@ -1,0 +1,12 @@
+# Claude Code check-in, 2026-12-15 02:35-02:36 UTC (9:35-9:36 PM local), screen recording docs/demo/vitals-mcp-demo.mp4
+# env: @smartspectra/node-sdk 3.5.0, @modelcontextprotocol/sdk 1.32.2, node v24.24.0, Claude Code 2.1.347, commit b173431
+# Transcribed from the recording's frames; video time on the left.
+0:00 MCP server "vitals" requests your input / Turn on your webcam to read pulse, breath... / Turn on the camera*: No / Accept Decline
+0:03 Turn on the camera*: Yes / > Accept ; panel: Camera on, in position, auto-stop in 5 min
+0:18 panel: Pulse 71 bpm, confidence 100
+0:42 panel: Breathing 10 /min
+0:48 Claude: The camera is on and you're positioned well.
+  - Pulse: 74 bpm, steady (confidence 62).
+  - Breathing: 7.8 breaths/min. It's still settling (confidence 43, below the 45 needed), so don't count on it yet.
+  - Blinks: 3 in the last 60 s.
+1:12 panel: Camera off, Allow camera ; status line: cam off

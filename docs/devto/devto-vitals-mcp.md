@@ -38,7 +38,9 @@ The project also ships a Claude Code status line that shows the latest reading u
 
 ## Demo
 
-PENDING: demo video link
+{% embed https://youtu.be/f3NIDE648Dc %}
+
+The clip is 78 seconds of a Claude Code check-in on a live camera, with the terminal on the left and the local panel on the right. Claude Code shows the server's consent prompt, "Turn on the camera", and the panel switches from Camera off to Camera on with an auto-stop of 5 minutes once it is accepted. The panel's pulse, breathing and blink readings update live, Claude reports pulse 74 bpm at confidence 62 and leaves out a breathing figure of 7.8 per minute because its confidence of 43 is below the 45 Presage marks as stable, and the camera turns itself off at the end.
 
 ---
 
@@ -196,11 +198,12 @@ The goal of this article was to give a coding agent live, consented readings of 
 - 🟢 The camera turned on only after Allow was pressed on the local panel, and turned off on `vitals_stop`
 - 🟢 In 10-second polls, pulse first showed 30 seconds after Allow, breathing at 40 seconds and HRV at 81 seconds
 - 🟢 The server answered "pulse ≥ 70" with an exact count of 92 from 119 samples, and echoed the filter it applied
+- 🟢 In Claude Code the consent prompt appears in the terminal, and Claude left out a breathing figure whose confidence was below Presage's stable mark
 - 🟢 The SDK's positioning hints ("No face found.", "Place more of the chest in view.") reach the agent unchanged
 - ⚠️ The SDK needs the face and upper chest in frame and still before it sends pulse or breathing
 - ⚠️ After a camera session, the SDK's native code printed a memory error as the process exited; the camera was already off and no reading was lost
 
-Scope: one Linux x86_64 laptop with its built-in camera, SmartSpectra Node SDK 3.5.0, MCP TypeScript SDK 1.32.2, Node v24.24.0, measured on 2026-12-15 with one two-minute run driven by the repo's MCP client script. macOS and Windows were not tested.
+Scope: one Linux x86_64 laptop with its built-in camera, SmartSpectra Node SDK 3.5.0, MCP TypeScript SDK 1.32.2, Node v24.24.0, measured on 2026-12-15 with one two-minute run driven by the repo's MCP client script and one recorded Claude Code check-in (Claude Code 2.1.347). macOS and Windows were not tested.
 
 The strategy for giving a coding agent consented, real-time human signals with the SmartSpectra SDK was validated with an incremental step by step approach.
 
