@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Vitals MCP: Your Coding Agent Can Check Your Pulse, With Your Consent</title>
+  <meta name="description" content="A Presage SmartSpectra SDK challenge entry. An MCP server reads pulse, breathing, HRV, blinks and expressions from the webcam, asks the person before the camera turns on, and computes every count and average itself so the agent quotes numbers instead of guessing them." />
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Roboto,'Liberation Sans',Arial,sans-serif;
+         font-size:18px;line-height:1.58;max-width:42em;color:#242424;}
+    h1,h2,h3,h4{font-weight:700;line-height:1.25;margin-top:1.8em;}
+    h4{font-size:1.25em;}
+    img{max-width:100%;height:auto;display:block;margin:1.6em 0;}
+    pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;
+        padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;}
+    code{font-family:'Liberation Mono',Menlo,Consolas,monospace;}
+    :not(pre)>code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:.9em;}
+    blockquote{border-left:3px solid #ddd;margin-left:0;padding-left:1em;color:#555;}
+    hr{border:0;border-top:1px solid #e6e6e6;margin:2.4em 0;}
+  </style>
+</head>
+<body>
+<p><em>This is a submission for the <a
+href="https://dev.to/challenges/presage-2026-12-09">Presage SmartSpectra
+SDK Challenge: Round Two</a></em></p>
+<figure><img src="https://raw.githubusercontent.com/xbill9/vitals-mcp/main/docs/devto/medium/img/devto-cover.91b71623.jpg" alt="Vitals MCP: Your Coding Agent Can Check Your Pulse, With Your Consent" /></figure>
+<p>This article provides a step by step guide to Vitals MCP, an MCP
+server built on the Presage SmartSpectra SDK for Node.js. It gives
+Claude Code, or any other MCP client, live readings of the pulse,
+breathing rate, HRV, blinks and expressions of the person at the
+keyboard, read from the webcam with that person's consent.</p>
+<p><a
+href="https://github.com/xbill9/vitals-mcp">https://github.com/xbill9/vitals-mcp</a></p>
+<p><strong>Ask your coding agent "check in on me" and it answers with
+your own numbers.</strong> Mark the start of a long refactor, and when
+it is done the agent can tell you how your breathing and pulse changed.
+The server computes every mean, count and trend, and the agent quotes
+them.</p>
+<hr />
+<h4 id="what-i-built">What I Built</h4>
+<p>Coding agents sit beside a person for hours, and the person forgets
+to take a break. Vitals MCP gives the agent a way to look, on request
+and with permission: a SmartSpectra session on the local camera, behind
+seven MCP tools.</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/vitals-mcp/main/docs/devto/medium/img/devto-vitals-mcp-table-1.png"
+alt="Table: Tool, What it does" /></p>
+<p>Signals: <code>pulse_bpm</code>, <code>breathing_bpm</code>,
+<code>hrv_rmssd_ms</code>, <code>hrv_sdnn_ms</code>,
+<code>hrv_mean_nn_ms</code>, <code>blinks</code>, <code>talking</code>,
+<code>smile</code>, <code>surprise</code>, <code>neutral</code>.</p>
+<p>The project also ships a Claude Code status line that shows the
+latest reading under the prompt, and a <code>vitals-checkin</code> skill
+that tells the agent how to run a check-in: ask first, wait for the
+readings to settle, quote the server's numbers, suggest at most one
+ordinary thing such as a short break, and turn the camera off.</p>
+<hr />
+<h4 id="demo">Demo</h4>
+<p><a
+href="https://youtu.be/f3NIDE648Dc">https://youtu.be/f3NIDE648Dc</a></p>
+<p>The clip is 78 seconds of a Claude Code check-in on a live camera,
+with the terminal on the left and the local panel on the right. Claude
+Code shows the server's consent prompt, "Turn on the camera", and the
+panel switches from Camera off to Camera on with an auto-stop of 5
+minutes once it is accepted. The panel's pulse, breathing and blink
+readings update live, Claude reports pulse 74 bpm at confidence 62 and
+leaves out a breathing figure of 7.8 per minute because its confidence
+of 43 is below the 45 Presage marks as stable, and the camera turns
+itself off at the end.</p>
+<hr />
+<h4 id="code">Code</h4>
+<p><a
+href="https://github.com/xbill9/vitals-mcp">https://github.com/xbill9/vitals-mcp</a></p>
+<p>MIT licence. Setup is in the README and below.</p>
+<h4 id="at-this-point-you-should-have">At this point you should
+have…</h4>
+<ul>
+<li>Node 20.12 or later on Linux x64/arm64, macOS Apple Silicon or
+Windows x64</li>
+<li>A webcam, and a light in front of you</li>
+<li>A free SmartSpectra API key from <a
+href="https://physiology.presagetech.com/auth/register">https://physiology.presagetech.com/auth/register</a></li>
+<li>Claude Code, or any MCP client</li>
+</ul>
+<h4 id="step-1--install-and-test">Step 1 — Install and Test</h4>
+<pre class="bash"><code>git clone https://github.com/xbill9/vitals-mcp &amp;&amp; cd vitals-mcp
+npm install
+echo &quot;SMARTSPECTRA_API_KEY=your-key&quot; &gt; .env
+npm test
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0</code></pre>
+<p>The tests cover the statistics and drive the MCP server end to end on
+a synthetic source, so they need no camera and no key.</p>
+<h4 id="step-2--register-the-server">Step 2 — Register the Server</h4>
+<p>The repo's <code>.mcp.json</code> registers the server for Claude
+Code, so running <code>claude</code> in the project directory picks it
+up after one approval. From another project or client:</p>
+<pre class="bash"><code>claude mcp add vitals -- node /path/to/vitals-mcp/src/server.js</code></pre>
+<p><code>VITALS_SOURCE=fake</code> runs every tool on synthetic signals,
+labelled <code>fake</code> in each result, for trying it without a
+camera.</p>
+<hr />
+<h4 id="how-it-responds-to-human-signals">How It Responds to Human
+Signals</h4>
+<h4 id="step-3--open-the-smartspectra-session">Step 3 — Open the
+SmartSpectra Session</h4>
+<p><code>src/source.js</code> opens one session for breathing, cardio
+and face metrics and stores each reading with its timestamp and SDK
+confidence:</p>
+<pre class="javascript"><code>this.sdk = new S.SmartSpectraSDK({
+  apiKey: this.apiKey,
+  requestedMetrics: [...S.breathingMetrics, ...S.cardioMetrics, ...S.faceMetrics],
+  enableTelemetry: false,
+  logLevel: S.SmartSpectraLogLevel.kError,
+});
+this.sdk.on(&#39;metrics&#39;, (buf) =&gt; this.onMetrics(S.decodeMetrics(buf)));
+this.sdk.on(&#39;validationStatus&#39;, (code, _ts, hint) =&gt; { this.readiness = { code, ok: code === 0, hint }; });
+this.sdk.useCamera(S.CameraSelection.default);
+this.sdk.start();</code></pre>
+<p>The <code>validationStatus</code> hint goes straight into
+<code>vitals_now</code>, so when the person is out of frame the agent
+can pass on the SDK's own instruction. From the live run:</p>
+<pre class="text"><code>02:06:08 now No face found. {} blinks60 0
+02:06:18 now Place more of the chest in view. {&quot;talking&quot;:&quot;0&quot;} blinks60 0</code></pre>
+<h4 id="step-4--ask-before-the-camera-turns-on">Step 4 — Ask Before the
+Camera Turns On</h4>
+<p><code>vitals_start</code> never turns the camera on by itself. In an
+MCP client that supports elicitation it shows a consent prompt with the
+agent's stated reason. Otherwise it returns a link to a panel on
+<code>127.0.0.1:7342</code>, and the camera turns on only when the
+person presses <strong>Allow camera</strong> there. The agent has no way
+to press it: the button needs a per-run token that only the panel page
+can read.</p>
+<pre class="text"><code>02:08:52 vitals_start -&gt; {&quot;started&quot;:false,&quot;consent&quot;:&quot;needed&quot;,&quot;ask_the_person&quot;:&quot;Open http://127.0.0.1:7342/ and press Allow to turn on the camera for 10 min. Then call vitals_now.&quot;}
+[vitals] camera on
+02:11:48 camera on (Allow pressed)</code></pre>
+<p>The panel also shows the live readings, a <strong>Stop
+camera</strong> button and a <strong>Forget readings</strong>
+button.</p>
+<h4 id="step-5--put-the-arithmetic-in-the-server">Step 5 — Put the
+Arithmetic in the Server</h4>
+<p>Means, counts and trends are computed by the server, and the agent
+never sees raw samples. <code>vitals_stats</code> returns the computed
+result and echoes the filter it applied, so the agent's question can be
+checked against what was answered:</p>
+<pre class="text"><code>STATS pulse&gt;=70 {&quot;metric&quot;:&quot;pulse_bpm&quot;,&quot;window&quot;:{&quot;seconds&quot;:120.1},&quot;filter&quot;:{&quot;min_confidence&quot;:0,&quot;where&quot;:{&quot;op&quot;:&quot;&gt;=&quot;,&quot;value&quot;:70}},&quot;samples&quot;:119,&quot;mean&quot;:71.03,&quot;min&quot;:63.71,&quot;max&quot;:74.58,&quot;slope_per_min&quot;:-0.69,&quot;count_where&quot;:92}</code></pre>
+<p><code>min_confidence</code> drops readings the SDK is unsure of.
+Presage marks pulse stable at confidence 40, breathing at 45 and HRV at
+50, and the <code>vitals-checkin</code> skill passes those values.</p>
+<h4 id="step-6--a-live-run">Step 6 — A Live Run</h4>
+<p><code>scripts/live-check.mjs</code> is an MCP client that starts the
+real server, calls <code>vitals_start</code>, waits for the person to
+press Allow, sets a <code>start</code> mark, polls
+<code>vitals_now</code> every 10 seconds for two minutes, and then asks
+for statistics since the mark. One run on a laptop's built-in
+camera:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/vitals-mcp/main/docs/devto/medium/img/devto-vitals-mcp-table-2.png"
+alt="Table: Signal, Samples, Mean, Min, Max" /></p>
+<p>Blinks counted 11 in the 120.1-second window, 5.49 per minute.
+Talking was detected in a fraction 0.001 of the 3509 talking
+samples.</p>
+<p>The signals arrive in the order the SDK's windows fill. In the
+10-second polls after Allow at 02:11:48, expressions came first, pulse
+at 02:12:18, breathing at 02:12:28 and HRV at 02:13:09:</p>
+<pre class="text"><code>02:12:18 now Hold still and record. {&quot;pulse_bpm&quot;:&quot;69.8@86&quot;, ...}
+02:12:28 now Hold still and record. {&quot;pulse_bpm&quot;:&quot;70.8@100&quot;,&quot;breathing_bpm&quot;:&quot;18.8@88&quot;, ...}
+02:13:09 now Hold still and record. {&quot;pulse_bpm&quot;:&quot;73.3@83&quot;,&quot;breathing_bpm&quot;:&quot;10.4@42&quot;,&quot;hrv_rmssd_ms&quot;:&quot;38.4@75&quot;,&quot;hrv_sdnn_ms&quot;:&quot;33.2@75&quot;, ...}</code></pre>
+<p>At the end <code>vitals_stop</code> turned the camera off:</p>
+<pre class="text"><code>[vitals] camera off
+02:13:49 vitals_stop -&gt; false</code></pre>
+<p>🔎 Tip: HRV needs about 60 seconds of readings before its first
+value, so a two-minute window holds about one minute of HRV. For a
+trend, mark the start of a task and compare the windows afterwards with
+<code>vitals_compare</code>.</p>
+<hr />
+<h4 id="prize-categories">Prize Categories</h4>
+<p><strong>Best Accessibility or Wellbeing Use.</strong></p>
+<p>Vitals MCP is for people who spend long stretches at a keyboard with
+a coding agent and lose track of themselves while they do it. The agent
+is already there and already talking to them, so it is the natural thing
+to ask "how am I doing?" or "tell me when my breathing settles after
+this deploy".</p>
+<p>It is built to be respectful of that person. The camera turns on only
+when they agree, for a time they can see, and turns itself off. The
+agent receives numbers, never images. Every figure it states comes from
+the server, with the filter attached, so a reading is never invented.
+The readings are everyday wellness signals, and the agent's instructions
+forbid diagnosis and medical advice and limit it to ordinary
+suggestions: a short break, a glass of water, a few slow breaths,
+looking away from the screen.</p>
+<hr />
+<h4 id="consent-and-data-handling">Consent and Data Handling</h4>
+<ul>
+<li><strong>Consent first.</strong> The camera turns on only after the
+person agrees, in the MCP client's consent prompt when it supports one,
+or with the <strong>Allow camera</strong> button on the local panel. The
+agent cannot press that button.</li>
+<li><strong>Time-limited.</strong> The camera turns off after the
+requested minutes (60 at most), on <code>vitals_stop</code>, on the
+panel's <strong>Stop camera</strong> button, or when the server
+exits.</li>
+<li><strong>Frames stay on the machine.</strong> Frames go from the
+camera to the SDK in the local Node process. No frame is written to disk
+or sent to the panel or the agent.</li>
+<li><strong>Short retention.</strong> Readings are kept in memory for
+one hour at most and deleted by <code>vitals_forget</code>, the panel's
+<strong>Forget readings</strong> button, or when the server exits.
+Nothing is written to disk.</li>
+<li><strong>Local panel.</strong> The panel listens on
+<code>127.0.0.1</code> only, rejects other <code>Host</code> headers,
+and its buttons need a per-run token.</li>
+<li><strong>Network.</strong> The SDK opens an authenticated session
+with Presage's servers using the person's API key.</li>
+<li><strong>SDK telemetry is off</strong>
+(<code>enableTelemetry: false</code>). See Presage's Telemetry &amp;
+Privacy page.</li>
+<li><strong>AI service use.</strong> The readings the agent receives,
+and anything it quotes, become part of the agent's conversation with its
+model provider (Anthropic, for Claude Code). The server itself calls no
+AI service.</li>
+<li><strong>Wellbeing only.</strong> It makes no health or medical
+claims and takes no decisions from the numbers.</li>
+</ul>
+<hr />
+<h4 id="summary">Summary</h4>
+<p>The goal of this article was to give a coding agent live, consented
+readings of the person at the keyboard with the Presage SmartSpectra
+SDK. The key to the solution was putting consent and arithmetic in the
+server: the camera turns on only on the person's Allow, and every number
+the agent quotes is computed and filtered before it reaches the model.
+The results were:</p>
+<ul>
+<li>🟢 Pulse, breathing, HRV, blinks, talking and three expressions
+reach the agent through seven MCP tools</li>
+<li>🟢 The camera turned on only after Allow was pressed on the local
+panel, and turned off on <code>vitals_stop</code></li>
+<li>🟢 In 10-second polls, pulse first showed 30 seconds after Allow,
+breathing at 40 seconds and HRV at 81 seconds</li>
+<li>🟢 The server answered "pulse ≥ 70" with an exact count of 92 from
+119 samples, and echoed the filter it applied</li>
+<li>🟢 In Claude Code the consent prompt appears in the terminal, and
+Claude left out a breathing figure whose confidence was below Presage's
+stable mark</li>
+<li>🟢 The SDK's positioning hints ("No face found.", "Place more of the
+chest in view.") reach the agent unchanged</li>
+<li>⚠️ The SDK needs the face and upper chest in frame and still before
+it sends pulse or breathing</li>
+<li>⚠️ After a camera session, the SDK's native code printed a memory
+error as the process exited; the camera was already off and no reading
+was lost</li>
+</ul>
+<p>Scope: one Linux x86_64 laptop with its built-in camera, SmartSpectra
+Node SDK 3.5.0, MCP TypeScript SDK 1.32.2, Node v24.24.0, measured on
+2026-12-15 with one two-minute run driven by the repo's MCP client
+script and one recorded Claude Code check-in (Claude Code 2.1.347).
+macOS and Windows were not tested.</p>
+<p>The strategy for giving a coding agent consented, real-time human
+signals with the SmartSpectra SDK was validated with an incremental step
+by step approach.</p>
+<p>This app and article were created with the help of AI: the code and
+the write-up were built with Claude Code, and every figure was checked
+against the run logs in the repo's
+<code>docs/devto/evidence/</code>.</p>
+<hr />
+<h4 id="references">References</h4>
+<ul>
+<li>The code: <a
+href="https://github.com/xbill9/vitals-mcp">https://github.com/xbill9/vitals-mcp</a></li>
+<li>Presage SmartSpectra SDK documentation: <a
+href="https://smartspectra.presagetech.com/docs/">https://smartspectra.presagetech.com/docs/</a></li>
+<li>SDK Telemetry &amp; Privacy: <a
+href="https://smartspectra.presagetech.com/docs/telemetry-and-privacy">https://smartspectra.presagetech.com/docs/telemetry-and-privacy</a></li>
+<li>SmartSpectra Node SDK on npm: <a
+href="https://www.npmjs.com/package/@smartspectra/node-sdk">https://www.npmjs.com/package/@smartspectra/node-sdk</a></li>
+<li>Model Context Protocol: <a
+href="https://modelcontextprotocol.io">https://modelcontextprotocol.io</a></li>
+<li>The challenge: <a
+href="https://dev.to/challenges/presage-2026-12-09">https://dev.to/challenges/presage-2026-12-09</a></li>
+</ul>
+</body>
+</html>
