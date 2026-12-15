@@ -32,6 +32,9 @@ export class VitalsSource {
 
   async start(minutes) {
     if (this.running) return;
+    if (this.stopping) await this.stopping;
+    // A new session starts clean: no error, hint or dedup state left over from the last one.
+    Object.assign(this, { lastError: null, readiness: null, lastTs: {}, wasBlinking: false });
     this.startedAt = Date.now();
     this.stopAt = this.startedAt + minutes * 60000;
     this.timer = setTimeout(() => this.stop().catch(() => {}), minutes * 60000);
@@ -47,19 +50,23 @@ export class VitalsSource {
     });
     this.sdk.on('metrics', (buf) => this.onMetrics(S.decodeMetrics(buf)));
     this.sdk.on('validationStatus', (code, _ts, hint) => { this.readiness = { code, ok: code === 0, hint, at: new Date().toISOString() }; });
-    this.sdk.on('error', (code, message, retryable) => { this.lastError = { code, message, retryable, at: new Date().toISOString() }; this.log(`sdk error ${code} ${message}`); });
+    this.sdk.on('error', (code, message, retryable) => { if (!this.running) return; this.lastError = { code, message, retryable, at: new Date().toISOString() }; this.log(`sdk error ${code} ${message}`); });
     if (this.kind === 'file') this.sdk.useFile(this.file, { interframeDelayMs: 33 });
     else this.sdk.useCamera(this.camera ? S.CameraSelection.byId(this.camera) : S.CameraSelection.default);
     this.sdk.start();
     this.log(`${this.kind} on`);
   }
 
-  async stop() {
+  // One teardown at a time: a second caller waits for the first instead of racing it.
+  stop() {
     clearTimeout(this.timer); clearInterval(this.fakeTimer);
     this.running = false;
     this.stopAt = null;
     const s = this.sdk; this.sdk = null;
-    if (s) { await s.stopAsync(); await s.destroy(); this.log(`${this.kind} off`); }
+    if (s) this.stopping = (async () => {
+      try { await s.stopAsync(); } finally { await s.destroy(); this.log(`${this.kind} off`); }
+    })().finally(() => { this.stopping = null; });
+    return this.stopping ?? Promise.resolve();
   }
 
   // Store only samples newer than the last one kept for that metric.

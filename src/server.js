@@ -168,7 +168,8 @@ const http_ = http.createServer(async (req, res) => {
 http_.on('error', (e) => log(`panel not started: ${e.message} (another vitals server may own port ${PORT})`));
 http_.listen(PORT, '127.0.0.1', () => log(`panel ${PANEL} (source: ${KIND})`));
 
-const shutdown = async () => { await source.stop().catch(() => {}); process.exit(0); };
+let exiting = null;
+const shutdown = () => (exiting ??= source.stop().catch(() => {}).then(() => process.exit(0)));
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
 process.stdin.on('close', shutdown);
 
