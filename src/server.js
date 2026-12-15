@@ -141,8 +141,16 @@ server.registerTool('vitals_compare', {
 const TOKEN = randomBytes(16).toString('hex');
 const PAGE = readFileSync(join(ROOT, 'src', 'panel.html'), 'utf8').replace('__TOKEN__', TOKEN);
 
+// The status line shows a value only once the SDK is confident in it, at Presage's stable thresholds.
+const STABLE = { pulse_bpm: 40, breathing_bpm: 45, hrv_rmssd_ms: 50 };
+const confident = (metric) => {
+  const s = store.series[metric];
+  for (let i = s.length - 1; i >= 0; i--) if ((s[i].confidence ?? 0) >= STABLE[metric]) return s[i];
+  return null;
+};
+
 function statusLine() {
-  const L = store.latest, f = (s, d = 0) => (s ? s.v.toFixed(d) : '–');
+  const L = Object.fromEntries(Object.keys(STABLE).map((m) => [m, confident(m)])), f = (s, d = 0) => (s ? s.v.toFixed(d) : '–');
   const cam = source.running ? (source.readiness && !source.readiness.ok ? `cam: ${source.readiness.hint}` : 'cam on') : 'cam off';
   if (!source.running && !L.pulse_bpm && !L.breathing_bpm) return 'vitals: off';
   return `♥ ${f(L.pulse_bpm)} bpm · breath ${f(L.breathing_bpm)}/min · HRV ${f(L.hrv_rmssd_ms)} ms · ${cam}`;
