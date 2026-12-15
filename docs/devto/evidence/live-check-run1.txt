@@ -1,0 +1,35 @@
+# live-check run 1, 2026-12-15 02:05 UTC, before commit c27448a
+# env: @smartspectra/node-sdk 3.5.0, @modelcontextprotocol/sdk 1.32.2, node v24.24.0, Linux x86_64
+[vitals] panel http://127.0.0.1:7342/ (source: camera)
+02:05:51 vitals_start -> {"started":false,"consent":"needed","ask_the_person":"Open http://127.0.0.1:7342/ and press Allow to turn on the camera for 10 min. Then call vitals_now."}
+[vitals] camera on
+02:05:58 camera on (Allow pressed)
+02:06:08 now No face found. {} blinks60 0 
+02:06:18 now Place more of the chest in view. {"talking":"0"} blinks60 0 
+02:06:28 now Place more of the chest in view. {"talking":"0"} blinks60 0 
+02:06:38 now Place more of the chest in view. {"talking":"0"} blinks60 0 
+[vitals] sdk error 1 SmartSpectra is not in a valid state for this operation.
+[vitals] camera off
+[vitals] camera on
+02:06:48 now Hold still and record. {"talking":"0"} blinks60 0 ERR {"code":1,"message":"SmartSpectra is not in a valid state for this operation.","retryable":false,"at":"2026-12-15T02:06:39.747Z"}
+02:06:58 now Hold still and record. {"talking":"0","smile":"86.8","surprise":"10.3","neutral":"0"} blinks60 0 ERR {"code":1,"message":"SmartSpectra is not in a valid state for this operation.","retryable":false,"at":"2026-12-15T02:06:39.747Z"}
+02:07:08 now Hold still and record. {"pulse_bpm":"65.8@60","talking":"0","smile":"0","surprise":"1.1","neutral":"92.7"} blinks60 1 ERR {"code":1,"message":"SmartSpectra is not in a valid state for this operation.","retryable":false,"at":"2026-12-15T02:06:39.747Z"}
+02:07:18 now Hold still and record. {"pulse_bpm":"70.6@100","talking":"0","smile":"0","surprise":"0.6","neutral":"94.6"} blinks60 1 ERR {"code":1,"message":"SmartSpectra is not in a valid state for this operation.","retryable":false,"at":"2026-12-15T02:06:39.747Z"}
+02:07:28 now Hold still and record. {"pulse_bpm":"71.3@98","talking":"0","smile":"0","surprise":"0.7","neutral":"94.2"} blinks60 1 ERR {"code":1,"message":"SmartSpectra is not in a valid state for this operation.","retryable":false,"at":"2026-12-15T02:06:39.747Z"}
+02:07:38 now Hold still and record. {"pulse_bpm":"71.6@100","breathing_bpm":"14.5@73","talking":"0","smile":"0","surprise":"1","neutral":"94.5"} blinks60 1 ERR {"code":1,"message":"SmartSpectra is not in a valid state for this operation.","retryable":false,"at":"2026-12-15T02:06:39.747Z"}
+02:07:48 now Hold still and record. {"pulse_bpm":"72.7@100","breathing_bpm":"16.9@68","talking":"0","smile":"0","surprise":"1.9","neutral":"94.5"} blinks60 2 ERR {"code":1,"message":"SmartSpectra is not in a valid state for this operation.","retryable":false,"at":"2026-12-15T02:06:39.747Z"}
+02:07:58 now Hold still and record. {"pulse_bpm":"69.6@95","breathing_bpm":"17.4@64","hrv_rmssd_ms":"40.5@61","hrv_sdnn_ms":"46.6@61","hrv_mean_nn_ms":"840.9@61","talking":"0","smile":"0","surprise":"1.8","neutral":"95.2"} blinks60 2 ERR {"code":1,"message":"SmartSpectra is not in a valid state for this operation.","retryable":false,"at":"2026-12-15T02:06:39.747Z"}
+<anonymous_script>:1
+no mark named "start"; marks: none
+ ^
+
+SyntaxError: Unexpected token 'o', "no mark nam"... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at call (file:///home/xbill/vitals-mcp/scripts/live-check.mjs:8:49)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/xbill/vitals-mcp/scripts/live-check.mjs:26:39
+
+Node.js v24.24.0
+[vitals] sdk error 1 SmartSpectra is not in a valid state for this operation.
+[vitals] camera off
+corrupted size vs. prev_size while consolidating

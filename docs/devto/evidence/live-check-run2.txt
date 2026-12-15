@@ -1,0 +1,29 @@
+# live-check run 2, 2026-12-15 02:11 UTC, commit c27448a
+# env: @smartspectra/node-sdk 3.5.0, @modelcontextprotocol/sdk 1.32.2, node v24.24.0, Linux x86_64
+[vitals] panel http://127.0.0.1:7342/ (source: camera)
+02:08:52 vitals_start -> {"started":false,"consent":"needed","ask_the_person":"Open http://127.0.0.1:7342/ and press Allow to turn on the camera for 10 min. Then call vitals_now."}
+[vitals] camera on
+02:11:48 camera on (Allow pressed)
+02:11:58 now Hold still and record. {"talking":"0","smile":"0","surprise":"0.5","neutral":"80"} blinks60 3 
+02:12:08 now Hold still and record. {"talking":"0","smile":"0.1","surprise":"2.9","neutral":"87.2"} blinks60 3 
+02:12:18 now Hold still and record. {"pulse_bpm":"69.8@86","talking":"0","smile":"0","surprise":"5.6","neutral":"86.7"} blinks60 3 
+02:12:28 now Hold still and record. {"pulse_bpm":"70.8@100","breathing_bpm":"18.8@88","talking":"0","smile":"0","surprise":"9.8","neutral":"83.8"} blinks60 4 
+02:12:38 now Hold still and record. {"pulse_bpm":"73.2@100","breathing_bpm":"18.4@68","talking":"0","smile":"0","surprise":"3.6","neutral":"90.6"} blinks60 4 
+02:12:48 now Hold still and record. {"pulse_bpm":"72.2@98","breathing_bpm":"18.5@72","talking":"0","smile":"0","surprise":"5","neutral":"81.9"} blinks60 5 
+02:12:58 now Hold still and record. {"pulse_bpm":"73.9@98","breathing_bpm":"16.7@51","talking":"0","smile":"0","surprise":"4.7","neutral":"87.1"} blinks60 3 
+02:13:09 now Hold still and record. {"pulse_bpm":"73.3@83","breathing_bpm":"10.4@42","hrv_rmssd_ms":"38.4@75","hrv_sdnn_ms":"33.2@75","hrv_mean_nn_ms":"835.7@75","talking":"0","smile":"0","surprise":"6.3","neutral":"86.3"} blinks60 6 
+02:13:19 now Hold still and record. {"pulse_bpm":"64.1@69","breathing_bpm":"12.3@25","hrv_rmssd_ms":"41.8@75","hrv_sdnn_ms":"34.5@75","hrv_mean_nn_ms":"834.9@75","talking":"0","smile":"0","surprise":"3.6","neutral":"91"} blinks60 8 
+02:13:29 now Hold still and record. {"pulse_bpm":"70.9@100","breathing_bpm":"19.9@51","hrv_rmssd_ms":"48.8@70","hrv_sdnn_ms":"47@70","hrv_mean_nn_ms":"841.3@70","talking":"0","smile":"0","surprise":"2","neutral":"93.3"} blinks60 7 
+02:13:39 now Hold still and record. {"pulse_bpm":"70.1@96","breathing_bpm":"18.8@76","hrv_rmssd_ms":"47.5@62","hrv_sdnn_ms":"48@62","hrv_mean_nn_ms":"840.4@62","talking":"0","smile":"0","surprise":"2.8","neutral":"88.8"} blinks60 7 
+02:13:49 now Hold still and record. {"pulse_bpm":"71.1@97","breathing_bpm":"17.4@51","hrv_rmssd_ms":"49.9@60","hrv_sdnn_ms":"48.1@60","hrv_mean_nn_ms":"844.7@60","talking":"0","smile":"0","surprise":"2.9","neutral":"85.6"} blinks60 6 
+STATS {"metric":"pulse_bpm","unit":"beats/min","window":{"from":"2026-12-15T02:11:48.927Z","to":"2026-12-15T02:13:49.037Z","seconds":120.1},"filter":{"min_confidence":40,"where":null},"samples":119,"mean":71.03,"min":63.71,"max":74.58,"first":71.8,"last":71.06,"slope_per_min":-0.69}
+STATS {"metric":"breathing_bpm","unit":"breaths/min","window":{"from":"2026-12-15T02:11:48.927Z","to":"2026-12-15T02:13:49.038Z","seconds":120.1},"filter":{"min_confidence":45,"where":null},"samples":27,"mean":17.82,"min":10.54,"max":20.93,"first":18.81,"last":17.43,"slope_per_min":-0.68}
+STATS {"metric":"hrv_rmssd_ms","unit":"ms","window":{"from":"2026-12-15T02:11:48.927Z","to":"2026-12-15T02:13:49.039Z","seconds":120.1},"filter":{"min_confidence":50,"where":null},"samples":53,"mean":45.41,"min":38.2,"max":50.12,"first":38.41,"last":49.89,"slope_per_min":18.52}
+STATS {"metric":"hrv_sdnn_ms","unit":"ms","window":{"from":"2026-12-15T02:11:48.927Z","to":"2026-12-15T02:13:49.039Z","seconds":120.1},"filter":{"min_confidence":50,"where":null},"samples":53,"mean":41.89,"min":32.85,"max":48.13,"first":33.01,"last":48.13,"slope_per_min":26.61}
+STATS {"metric":"blinks","unit":"blinks","window":{"from":"2026-12-15T02:11:48.927Z","to":"2026-12-15T02:13:49.040Z","seconds":120.1},"filter":{"min_confidence":0,"where":null},"samples":11,"count":11,"per_minute":5.49}
+STATS {"metric":"talking","unit":"fraction of samples","window":{"from":"2026-12-15T02:11:48.927Z","to":"2026-12-15T02:13:49.040Z","seconds":120.1},"filter":{"min_confidence":0,"where":null},"samples":3509,"fraction":0.001}
+STATS {"metric":"smile","unit":"confidence 0-100","window":{"from":"2026-12-15T02:11:48.927Z","to":"2026-12-15T02:13:49.043Z","seconds":120.1},"filter":{"min_confidence":0,"where":null},"samples":3348,"mean":0.06,"min":0,"max":23.77,"first":0,"last":0,"slope_per_min":-0.14}
+STATS pulse>=70 {"metric":"pulse_bpm","unit":"beats/min","window":{"from":"2026-12-15T02:11:48.927Z","to":"2026-12-15T02:13:49.045Z","seconds":120.1},"filter":{"min_confidence":0,"where":{"op":">=","value":70}},"samples":119,"mean":71.03,"min":63.71,"max":74.58,"first":71.8,"last":71.06,"slope_per_min":-0.69,"count_where":92}
+[vitals] camera off
+02:13:49 vitals_stop -> false
+corrupted size vs. prev_size while consolidating

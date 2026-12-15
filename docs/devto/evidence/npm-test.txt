@@ -1,0 +1,23 @@
+# npm test, 2026-12-15T02:16:57Z, commit c27448a
+# env: @smartspectra/node-sdk 3.5.0, @modelcontextprotocol/sdk 1.32.2, node v24.24.0
+npm notice run vitals-mcp@0.1.0 test
+npm notice run node --test test/*.test.js
+✔ fake source end to end over MCP and the panel (3264.047493ms)
+✔ count_where is exact and echoes its filter (1.806098ms)
+✔ mean, min, max, first, last (0.634421ms)
+✔ min_confidence drops low-confidence samples (0.123222ms)
+✔ window_s limits the range (0.124023ms)
+✔ marks bound windows and compare subtracts in code (0.494688ms)
+✔ blinks report count and rate per minute (0.221277ms)
+✔ talking reports a fraction (0.160274ms)
+✔ slope is per minute (0.096018ms)
+✔ old samples age out and clear forgets everything (0.158594ms)
+✔ unknown metric and bad op are refused (0.322803ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3445.124184
